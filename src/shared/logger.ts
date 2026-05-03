@@ -10,8 +10,7 @@ const levels = {
 };
 
 const level = () => {
-  const isDevelopment = env.NODE_ENV === 'development';
-  return isDevelopment ? 'debug' : 'warn';
+  return env.LOG_LEVEL;
 };
 
 const colors = {

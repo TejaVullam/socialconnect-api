@@ -13,6 +13,18 @@ describe('App Endpoints', () => {
     });
   });
 
+  describe('GET /ready', () => {
+    it('should return 200 and status READY', async () => {
+      const response = await request(app).get('/ready');
+      expect(response.status).toBe(200);
+      expect(response.body.status).toBe('READY');
+      expect(response.body.checks).toEqual({
+        database: 'connected',
+        redis: 'connected',
+      });
+    });
+  });
+
   describe('GET /unknown-route', () => {
     it('should return 404 for unknown routes', async () => {
       const response = await request(app).get('/unknown-route');

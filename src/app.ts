@@ -3,6 +3,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { logger } from './shared/logger';
 
+import { healthRouter } from './modules/health/health.route';
+import crypto from 'crypto';
+
 export const app: Express = express();
 
 // Middleware
@@ -11,16 +14,17 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// HTTP request logger middleware
+// Request ID & HTTP request logger middleware
 app.use((req: Request, res: Response, next: NextFunction) => {
-  logger.http(`${req.method} ${req.url}`);
+  const reqId = crypto.randomUUID();
+  req.headers['x-request-id'] = reqId;
+  res.setHeader('X-Request-Id', reqId);
+  logger.http(`[${reqId}] ${req.method} ${req.url}`);
   next();
 });
 
-// Health check route
-app.get('/health', (req: Request, res: Response) => {
-  res.status(200).json({ status: 'UP', message: 'SocialConnect API is running' });
-});
+// Routes
+app.use('/', healthRouter);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {

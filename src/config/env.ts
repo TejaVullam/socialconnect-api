@@ -9,21 +9,16 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z
     .string()
-    .transform((val) => parseInt(val, 10))
-    .default('3000'),
+    .default('3000')
+    .transform((val) => parseInt(val, 10)),
+  LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'debug']).default('info'),
 
-  DB_HOST: z.string().default('localhost'),
-  DB_PORT: z
-    .string()
-    .transform((val) => parseInt(val, 10))
-    .default('5432'),
-  DB_USER: z.string().default('postgres'),
-  DB_PASSWORD: z.string().default('postgres'),
-  DB_NAME: z.string().default('socialconnect'),
+  DATABASE_URL: z.string().url(),
 
   REDIS_URL: z.string().default('redis://localhost:6379'),
 
   JWT_SECRET: z.string().min(10),
+  JWT_REFRESH_SECRET: z.string().min(10),
   JWT_EXPIRES_IN: z.string().default('1d'),
 });
 
